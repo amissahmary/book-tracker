@@ -174,3 +174,35 @@ main:focus { outline: none; box-shadow: none; }
 @media (min-width: 768px) {
   .stats { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* Subtle motion: transitions, transforms and one animation */
+.card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+a.card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(31, 42, 55, .15); }
+a.card:focus-visible { transform: translateY(-4px); }
+.card img { transition: transform .3s ease; }
+a.card:hover img { transform: scale(1.05); }
+
+.btn { transition: filter .2s ease, transform .1s ease; }
+.btn:active { transform: scale(.97); }
+
+.search-form input { transition: transform .2s ease, border-color .2s ease; }
+.search-form input:focus { transform: scale(1.02); border-color: var(--accent); }
+
+.results li { animation: fade-up .4s ease both; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tab { transition: color .2s ease, border-color .2s ease; }
+.tab:hover { color: var(--ink); }
+.library-item { transition: box-shadow .2s ease; }
+.library-item:hover { box-shadow: 0 4px 14px rgba(31, 42, 55, .12); }
+.progress span { transition: width .4s ease; }
+.star { transition: transform .15s ease; }
+.star:hover { transform: scale(1.2); }
+
+/* Respect people who turn animations off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
